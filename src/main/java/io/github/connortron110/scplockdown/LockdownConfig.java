@@ -1,15 +1,14 @@
 package io.github.connortron110.scplockdown;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.*;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class LockdownConfig {
 	public static class Common {
 
-		public final BooleanValue creativeHandUnlocksCardReaders;
+		public final ModConfigSpec.BooleanValue creativeHandUnlocksCardReaders;
 
-		private Common(Builder builder) {
+		private Common(ModConfigSpec.Builder builder) {
 			builder.comment("Common Config")
 					.push("common");
 
@@ -28,9 +27,9 @@ public class LockdownConfig {
 
 	public static class Client {
 
-		public final BooleanValue scp914Tips;
+		public final ModConfigSpec.BooleanValue scp914Tips;
 
-		private Client(Builder builder) {
+		private Client(ModConfigSpec.Builder builder) {
 			builder.comment("Client Config")
 					.push("client");
 
@@ -47,17 +46,17 @@ public class LockdownConfig {
 		}
 	}
 
-	public static final ForgeConfigSpec COMMON_SPEC;
-	public static final ForgeConfigSpec CLIENT_SPEC;
+	public static final ModConfigSpec COMMON_SPEC;
+	public static final ModConfigSpec CLIENT_SPEC;
 	public static final LockdownConfig.Common COMMON;
 	public static final LockdownConfig.Client CLIENT;
 
 	static {
-		final Pair<LockdownConfig.Common, ForgeConfigSpec> commPair = new ForgeConfigSpec.Builder().configure(LockdownConfig.Common::new);
+		final Pair<LockdownConfig.Common, ModConfigSpec> commPair = new ModConfigSpec.Builder().configure(LockdownConfig.Common::new);
 		COMMON_SPEC = commPair.getRight();
 		COMMON = commPair.getLeft();
 
-		final Pair<LockdownConfig.Client, ForgeConfigSpec> clientPair = new ForgeConfigSpec.Builder().configure(LockdownConfig.Client::new);
+		final Pair<LockdownConfig.Client, ModConfigSpec> clientPair = new ModConfigSpec.Builder().configure(LockdownConfig.Client::new);
 		CLIENT_SPEC = clientPair.getRight();
 		CLIENT = clientPair.getLeft();
 	}
