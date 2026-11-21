@@ -2,12 +2,12 @@ package io.github.connortron110.scplockdown.events.remapping;
 
 import io.github.connortron110.scplockdown.SCPLockdown;
 import io.github.connortron110.scplockdown.registration.SCPBlocks;
-import io.github.connortron110.scplockdown.registration.builder.item.ItemRegistryObject;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.HashMap;
 
@@ -30,7 +30,7 @@ public class RenameRemapping {
 		addBlockMapping("damaged_ceiling_light", SCPBlocks.CEILING_LIGHT);
 	}
 
-	private static void addItemMapping(String name, ItemRegistryObject<? extends Item> registryObject) {
+	private static void addItemMapping(String name, DeferredItem<? extends Item> registryObject) {
 		ITEM_REMAP.put(name, Lazy.of(registryObject::get));
 	}
 

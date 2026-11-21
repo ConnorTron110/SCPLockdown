@@ -4,7 +4,6 @@ import com.google.common.collect.Maps;
 import io.github.connortron110.scplockdown.SCPLockdown;
 import io.github.connortron110.scplockdown.level.entity.*;
 import io.github.connortron110.scplockdown.level.entity.scp008.SCP008Entity;
-import io.github.connortron110.scplockdown.registration.builder.item.ItemRegistryObject;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -19,6 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -26,7 +26,7 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = SCPLockdown.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class SCPEntities {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, SCPLockdown.MOD_ID);
-	public static final Map<RegistryObject<? extends EntityType<?>>, ItemRegistryObject<ForgeSpawnEggItem>> ENTITY_EGGS = Maps.newHashMap();
+	public static final Map<RegistryObject<? extends EntityType<?>>, DeferredItem<ForgeSpawnEggItem>> ENTITY_EGGS = Maps.newHashMap();
 
 	//Non Living\\
 	public static final RegistryObject<EntityType<SCP143PetalItemEntity>> PETAL_ITEM = register("petal_item", EntityType.Builder.<SCP143PetalItemEntity>of(SCP143PetalItemEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(20));
@@ -118,7 +118,7 @@ public class SCPEntities {
 	 * @return Returns the Item Registry object, can return null if none found.
 	 */
 	@Nullable
-	public static <E extends Entity> ItemRegistryObject<ForgeSpawnEggItem> getEggFromEntity(RegistryObject<EntityType<E>> registryObject) {
+	public static <E extends Entity> DeferredItem<ForgeSpawnEggItem> getEggFromEntity(RegistryObject<EntityType<E>> registryObject) {
 		return ENTITY_EGGS.getOrDefault(registryObject, null);
 	}
 
