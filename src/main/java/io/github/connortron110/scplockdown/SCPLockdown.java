@@ -1,6 +1,7 @@
 package io.github.connortron110.scplockdown;
 
 import com.mojang.logging.LogUtils;
+import io.github.connortron110.scplockdown.level.items.tools.SCPArmorMaterials;
 import io.github.connortron110.scplockdown.registration.*;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -22,6 +23,7 @@ public class SCPLockdown {
 		IEventBus bus = context.getModEventBus();
 
 		SCPEntities.ENTITY_TYPES.register(bus);
+		SCPArmorMaterials.ARMOR_MATERIALS.register(bus);
 		SCPItems.ITEMS.register(bus);
 		SCPBlocks.BLOCKS.register(bus);
 		SCPCreativeTabs.TABS.register(bus);

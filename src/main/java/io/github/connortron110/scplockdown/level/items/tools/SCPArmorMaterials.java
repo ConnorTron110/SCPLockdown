@@ -1,76 +1,60 @@
 package io.github.connortron110.scplockdown.level.items.tools;
 
+import io.github.connortron110.scplockdown.SCPLockdown;
 import io.github.connortron110.scplockdown.registration.SCPItems;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.Util;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.util.Lazy;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
+import java.util.EnumMap;
+import java.util.List;
 
-//Clone of ArmorMaterial but with our materials :3
-public enum SCPArmorMaterials implements ArmorMaterial {
-	SCP143("scp143", 5, new int[]{2, 4, 2, 1}, 0, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 0.0F, () -> Ingredient.of(SCPItems.SCP143_INGOT)),
-	SCP148("scp148", 5, new int[]{2, 6, 5, 2}, 0, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 0.0F, () -> Ingredient.of(SCPItems.SCP148_INGOT));
+public abstract class SCPArmorMaterials {
+	public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, SCPLockdown.MOD_ID);
 
-	private static final int[] HEALTH_PER_SLOT = new int[]{13, 15, 16, 11};
-	private final String name;
-	private final int durabilityMultiplier;
-	private final int[] slotProtections;
-	private final int enchantmentValue;
-	private final SoundEvent sound;
-	private final float toughness;
-	private final float knockbackResistance;
-	private final Lazy<Ingredient> repairIngredient;
+	public static final Holder<ArmorMaterial> SCP143 = ARMOR_MATERIALS.register("scp143", () -> new ArmorMaterial(
+			Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+				map.put(ArmorItem.Type.HELMET, 2);
+				map.put(ArmorItem.Type.CHESTPLATE, 4);
+				map.put(ArmorItem.Type.LEGGINGS, 3);
+				map.put(ArmorItem.Type.BOOTS, 1);
+				map.put(ArmorItem.Type.BODY, 5);
+			}),
+			20,
+			SoundEvents.ARMOR_EQUIP_IRON,
+			() -> Ingredient.of(SCPItems.SCP143_INGOT),
+			List.of(
+					new ArmorMaterial.Layer(
+							ResourceLocation.fromNamespaceAndPath(SCPLockdown.MOD_ID, "scp143")
+					)
+			),
+			0.5F,
+			0
+	));
 
-	SCPArmorMaterials(String pName, int pDurabilityMultiplier, int[] pSlotProtections, int pEnchantmentValue, SoundEvent pSound, float pToughness, float pKnockbackResistance, Supplier<Ingredient> pRepairIngredient) {
-		this.name = pName;
-		this.durabilityMultiplier = pDurabilityMultiplier;
-		this.slotProtections = pSlotProtections;
-		this.enchantmentValue = pEnchantmentValue;
-		this.sound = pSound;
-		this.toughness = pToughness;
-		this.knockbackResistance = pKnockbackResistance;
-		this.repairIngredient = Lazy.of(pRepairIngredient);
-	}
-
-	public int getDurabilityForType(ArmorItem.Type pSlot) {
-		return HEALTH_PER_SLOT[pSlot.ordinal()] * this.durabilityMultiplier;
-	}
-
-	public int getDefenseForType(ArmorItem.Type pSlot) {
-		return this.slotProtections[pSlot.ordinal()];
-	}
-
-	public int getEnchantmentValue() {
-		return this.enchantmentValue;
-	}
-
-	public SoundEvent getEquipSound() {
-		return this.sound;
-	}
-
-	public Ingredient getRepairIngredient() {
-		return this.repairIngredient.get();
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	public String getName() {
-		return this.name;
-	}
-
-	public float getToughness() {
-		return this.toughness;
-	}
-
-	/**
-	 * Gets the percentage of knockback resistance provided by armor of the material.
-	 */
-	public float getKnockbackResistance() {
-		return this.knockbackResistance;
-	}
+	public static final Holder<ArmorMaterial> SCP148 = ARMOR_MATERIALS.register("scp148", () -> new ArmorMaterial(
+			Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+				map.put(ArmorItem.Type.HELMET, 3);
+				map.put(ArmorItem.Type.CHESTPLATE, 6);
+				map.put(ArmorItem.Type.LEGGINGS, 5);
+				map.put(ArmorItem.Type.BOOTS, 2);
+				map.put(ArmorItem.Type.BODY, 7);
+			}),
+			25,
+			SoundEvents.ARMOR_EQUIP_IRON,
+			() -> Ingredient.of(SCPItems.SCP148_INGOT),
+			List.of(
+					new ArmorMaterial.Layer(
+							ResourceLocation.fromNamespaceAndPath(SCPLockdown.MOD_ID, "scp148")
+					)
+			),
+			0.5F,
+			0
+	));
 }

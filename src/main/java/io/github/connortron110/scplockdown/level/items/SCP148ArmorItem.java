@@ -1,5 +1,6 @@
 package io.github.connortron110.scplockdown.level.items;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
  * SCP-148. Causes dizziness and speech impairment - @link io.github.connortron110.scplockdown.events.CapabilityController#playerTicks}
  */
 public class SCP148ArmorItem extends ArmorItem {
-	public SCP148ArmorItem(ArmorMaterial pMaterial, ArmorItem.Type pSlot, Item.Properties pProperties) {
+	public SCP148ArmorItem(Holder<ArmorMaterial> pMaterial, ArmorItem.Type pSlot, Item.Properties pProperties) {
 		super(pMaterial, pSlot, pProperties);
 	}
 
