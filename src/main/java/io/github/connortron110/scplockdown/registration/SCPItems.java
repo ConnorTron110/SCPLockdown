@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import static io.github.connortron110.scplockdown.SCPLockdown.MOD_ID;
 
@@ -52,23 +53,31 @@ public class SCPItems {
 	public static final DeferredItem<SCP143PetalItem> SCP143_PETALS = register("scp143_petals", SCP143PetalItem::new);
 	public static final DeferredItem<Item> SCP143_PROCESSED_LOG = ITEMS.registerSimpleItem("scp143_processed_log");
 	public static final DeferredItem<Item> SCP143_INGOT = ITEMS.registerSimpleItem("scp143_ingot");
-	public static final DeferredItem<SwordItem> SCP143_SWORD = register("scp143_sword", properties -> new SwordItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<AxeItem> SCP143_AXE = register("scp143_axe", properties -> new AxeItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<PickaxeItem> SCP143_PICKAXE = register("scp143_pickaxe", properties -> new PickaxeItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<ShovelItem> SCP143_SHOVEL = register("scp143_shovel", properties -> new ShovelItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<HoeItem> SCP143_HOE = register("scp143_hoe", properties -> new HoeItem(SCPItemTiers.SCP143, properties));
+	public static final DeferredItem<SwordItem> SCP143_SWORD = register("scp143_sword", () -> new SwordItem(SCPItemTiers.SCP143, new Item.Properties().attributes(SwordItem.createAttributes(SCPItemTiers.SCP143, 1F, 1F))));
+	public static final DeferredItem<AxeItem> SCP143_AXE = register("scp143_axe", () -> new AxeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(AxeItem.createAttributes(SCPItemTiers.SCP143, 1F, 1F))));
+	public static final DeferredItem<PickaxeItem> SCP143_PICKAXE = register("scp143_pickaxe", () -> new PickaxeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(PickaxeItem.createAttributes(SCPItemTiers.SCP143, 1F, 1F))));
+	public static final DeferredItem<ShovelItem> SCP143_SHOVEL = register("scp143_shovel", () -> new ShovelItem(SCPItemTiers.SCP143, new Item.Properties().attributes(ShovelItem.createAttributes(SCPItemTiers.SCP143, 1F, 1F))));
+	public static final DeferredItem<HoeItem> SCP143_HOE = register("scp143_hoe", () -> new HoeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(HoeItem.createAttributes(SCPItemTiers.SCP143, 1F, 1F))));
 	public static final DeferredItem<ArmorItem> SCP143_HELMET = register("scp143_helmet", properties -> new ArmorItem(SCPArmorMaterials.SCP143, ArmorItem.Type.HELMET, properties));
 	public static final DeferredItem<ArmorItem> SCP143_CHESTPLATE = register("scp143_chestplate", properties -> new ArmorItem(SCPArmorMaterials.SCP143, ArmorItem.Type.CHESTPLATE, properties));
 	public static final DeferredItem<ArmorItem> SCP143_LEGGINGS = register("scp143_leggings", properties -> new ArmorItem(SCPArmorMaterials.SCP143, ArmorItem.Type.LEGGINGS, properties));
 	public static final DeferredItem<ArmorItem> SCP143_BOOTS = register("scp143_boots", properties -> new ArmorItem(SCPArmorMaterials.SCP143, ArmorItem.Type.BOOTS, properties));
 
 	public static final DeferredItem<Item> SCP148_INGOT = ITEMS.registerSimpleItem("scp148_ingot");
-	public static final DeferredItem<SwordItem> SCP148_SWORD = register("scp148_sword", properties -> new SwordItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<AxeItem> SCP148_AXE = register("scp148_axe", properties -> new AxeItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<PickaxeItem> SCP148_PICKAXE = register("scp148_pickaxe", properties -> new PickaxeItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<ShovelItem> SCP148_SHOVEL = register("scp148_shovel", properties -> new ShovelItem(SCPItemTiers.SCP143, properties));
-	public static final DeferredItem<HoeItem> SCP148_HOE = register("scp148_hoe", properties -> new HoeItem(SCPItemTiers.SCP143, properties));
+	public static final DeferredItem<SwordItem> SCP148_SWORD = register("scp148_sword", () -> new SwordItem(SCPItemTiers.SCP143, new Item.Properties().attributes(SwordItem.createAttributes(SCPItemTiers.SCP143, 6F, 1.6F))));
+	public static final DeferredItem<AxeItem> SCP148_AXE = register("scp148_axe", () -> new AxeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(AxeItem.createAttributes(SCPItemTiers.SCP143, 3.5F, 1.4F))));
+	public static final DeferredItem<PickaxeItem> SCP148_PICKAXE = register("scp148_pickaxe", () -> new PickaxeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(PickaxeItem.createAttributes(SCPItemTiers.SCP143, 4F, 1.2F))));
+	public static final DeferredItem<ShovelItem> SCP148_SHOVEL = register("scp148_shovel", () -> new ShovelItem(SCPItemTiers.SCP143, new Item.Properties().attributes(ShovelItem.createAttributes(SCPItemTiers.SCP143, 5F, 1F))));
+	public static final DeferredItem<HoeItem> SCP148_HOE = register("scp148_hoe", () -> new HoeItem(SCPItemTiers.SCP143, new Item.Properties().attributes(HoeItem.createAttributes(SCPItemTiers.SCP143, 1F, 3.5F))));
 	public static final DeferredItem<SCP148ArmorItem> SCP148_HELMET = register("scp148_helmet", properties -> new SCP148ArmorItem(SCPArmorMaterials.SCP148, ArmorItem.Type.HELMET, properties));
+
+	public static <I extends Item> DeferredItem<I> register(String name, Supplier<I> builder) {
+		return ITEMS.register(name, builder);
+	}
+
+	public static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, I> builder, Item.Properties properties) {
+		return ITEMS.registerItem(name, builder, properties);
+	}
 
 	public static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, I> builder) {
 		return ITEMS.registerItem(name, builder);
