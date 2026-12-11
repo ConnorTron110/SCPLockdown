@@ -3,7 +3,7 @@ package io.github.connortron110.scplockdown.registration.holders;
 import com.google.common.collect.ImmutableSet;
 import io.github.connortron110.scplockdown.utils.SCPDefaultColors;
 import net.minecraft.world.flag.FeatureElement;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javax.annotation.Nullable;
@@ -16,9 +16,9 @@ import java.util.ArrayList;
 public class ColourObjectsRegistry<T extends FeatureElement> {
 	private final ImmutableSet<ColorObjectPair<T>> registryObjects;
 
-	public ColourObjectsRegistry(ArrayList<Pair<SCPDefaultColors, RegistryObject<T>>> objects) {
+	public ColourObjectsRegistry(ArrayList<Pair<SCPDefaultColors, DeferredBlock<T>>> objects) {
 		ImmutableSet.Builder<ColorObjectPair<T>> builder = ImmutableSet.builder();
-		for (Pair<SCPDefaultColors, RegistryObject<T>> object : objects) {
+		for (Pair<SCPDefaultColors, DeferredBlock<T>> object : objects) {
 			builder.add(new ColorObjectPair<>(object.getKey(), object.getValue()));
 		}
 
@@ -61,12 +61,12 @@ public class ColourObjectsRegistry<T extends FeatureElement> {
 
      */
 
-	public static class ColorObjectPair<T extends FeatureElement> extends Pair<SCPDefaultColors, RegistryObject<T>> {
+	public static class ColorObjectPair<T extends FeatureElement> extends Pair<SCPDefaultColors, DeferredBlock<T>> {
 
 		private final SCPDefaultColors color;
-		private final RegistryObject<T> registryObject;
+		private final DeferredBlock<T> registryObject;
 
-		public ColorObjectPair(SCPDefaultColors color, RegistryObject<T> registryObject) {
+		public ColorObjectPair(SCPDefaultColors color, DeferredBlock<T> registryObject) {
 			this.color = color;
 			this.registryObject = registryObject;
 		}
@@ -75,7 +75,7 @@ public class ColourObjectsRegistry<T extends FeatureElement> {
 			return getLeft();
 		}
 
-		public RegistryObject<T> getRegistryObject() {
+		public DeferredBlock<T> getRegistryObject() {
 			return getRight();
 		}
 
@@ -93,12 +93,12 @@ public class ColourObjectsRegistry<T extends FeatureElement> {
 		}
 
 		@Override
-		public RegistryObject<T> getRight() {
+		public DeferredBlock<T> getRight() {
 			return registryObject;
 		}
 
 		@Override //Should not have to be used
-		public RegistryObject<T> setValue(RegistryObject<T> value) {
+		public DeferredBlock<T> setValue(DeferredBlock<T> value) {
 			return null;
 		}
 	}

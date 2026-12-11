@@ -3,46 +3,46 @@ package io.github.connortron110.scplockdown.registration.holders;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.commons.lang3.tuple.Triple;
 
-public class StairSlabWallTriple extends Triple<RegistryObject<StairBlock>, RegistryObject<SlabBlock>, RegistryObject<WallBlock>> {
+public class StairSlabWallTriple extends Triple<DeferredBlock<StairBlock>, DeferredBlock<SlabBlock>, DeferredBlock<WallBlock>> {
 
-	private final RegistryObject<StairBlock> stairs;
-	private final RegistryObject<SlabBlock> slab;
-	private final RegistryObject<WallBlock> wall;
+	private final DeferredBlock<StairBlock> stairs;
+	private final DeferredBlock<SlabBlock> slab;
+	private final DeferredBlock<WallBlock> wall;
 
-	public StairSlabWallTriple(RegistryObject<StairBlock> stairs, RegistryObject<SlabBlock> slab, RegistryObject<WallBlock> wall) {
+	public StairSlabWallTriple(DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {
 		this.stairs = stairs;
 		this.slab = slab;
 		this.wall = wall;
 	}
 
 
-	public RegistryObject<StairBlock> getStairs() {
+	public DeferredBlock<StairBlock> getStairs() {
 		return stairs;
 	}
 
-	public RegistryObject<SlabBlock> getSlab() {
+	public DeferredBlock<SlabBlock> getSlab() {
 		return slab;
 	}
 
-	public RegistryObject<WallBlock> getWall() {
+	public DeferredBlock<WallBlock> getWall() {
 		return wall;
 	}
 
 	@Override
-	public RegistryObject<StairBlock> getLeft() {
+	public DeferredBlock<StairBlock> getLeft() {
 		return getStairs();
 	}
 
 	@Override
-	public RegistryObject<SlabBlock> getMiddle() {
+	public DeferredBlock<SlabBlock> getMiddle() {
 		return getSlab();
 	}
 
 	@Override
-	public RegistryObject<WallBlock> getRight() {
+	public DeferredBlock<WallBlock> getRight() {
 		return getWall();
 	}
 }
